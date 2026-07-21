@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Capacities Sim</title>
+
+<style>
+body {
+	margin: 0;
+    min-height: 100vh;
+
+	background-image: linear-gradient(-45deg,#FF0000,#FF8000,#FFFFFF,#00FFFF,#0080FF);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.main {
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    margin: 10px;
+}
+
+.container {
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    border: none;
+    border-radius: 10px;
+    background: none;
+    margin: 10px;
+}
+
+.inputs {
+	display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    margin: 10px;
+}
+
+.labeledfield {
+	display: flex;
+    flex-direction: column;
+}
+
+label {
+	font-family: Geist;
+    color: #FFFFFF;
+    padding: 10px;
+}
+
+select {
+	appearance: none;
+    text-align: center;
+	font-family: Geist;
+    color: #FFFFFF;
+	border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    min-width: 125px;
+    width: 25vw;
+    padding: 10px;
+    margin: 0px 10px 10px 10px;
+}
+
+select option {
+	font-family: Geist;
+    background-color: #000000;
+}
+
+input {
+	text-align: center;
+    font-family: Geist;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+	background-color: #00000080;
+    min-width: 90px;
+    width: 10vw;
+    padding: 10px;
+    margin: 0px 10px 10px 10px;
+}
+
+input::placeholder{
+	font-family: Geist;
+    color: #FFFFFF;
+}
+
+.remove {
+	text-align: center;
+	font-family: Geist;
+	color: #FF0000;
+    border: none;
+    border-radius: 10px;
+	background-color: #00000080;
+    min-width: 90px;
+    width: 10vw;
+    padding: 10px;
+    margin: 10px;
+    
+}
+
+.add {
+	display: block;
+
+	text-align: center;
+    font-family: Geist;
+	color: #00FF00;
+    border: none;
+    border-radius: 10px;
+	background-color: #00000080;
+    min-width: 50px;
+    width: 10vw;
+    padding: 10px;
+    margin: 10px auto;
+}
+
+.bottom {
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    margin: 10px;
+}
+
+.calculate {
+	display: block;
+
+	text-align: center;
+	font-family: Geist;
+	color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+	background-color: #00000080;
+    min-width: 100px;
+    width: 50vw;
+    padding: 10px;
+    margin: 10px auto;
+}
+
+.section {
+    text-align: center;
+	font-family: Geist;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    padding: 10px;
+    margin: 10px;
+}
+
+.result {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    
+    border: none;
+    border-radius: 10px;
+    background-color: #00000080;
+    min-width: 50px;
+    width: 50vw;
+    padding: 10px;
+    margin: 10px;
+}
+</style>
+</head>
+<body>
+<div class = main>
+	<div id = container class = container></div>
+	<button id = add class = add onclick = addInputs()>Add</button>
+</div>
+<div class = bottom>
+	<button id = calculate class = calculate onclick = calculate()>Calculate</button>
+	<label id = summary></label>
+	<div id = result class = result></div>
+</div>
+<div id = debug></div>
+
+<script>
+	function addInputs() {
+    	const inputs = `
+        	<div class = inputs>
+            	<div class = labeledfield>	
+        			<label>Number</label>
+    				<input type = number id = number min = 1 placeholder = "enter number"></input>
+    			</div>
+                
+				<div class = labeledfield>
+					<label>Building</label>
+					<select id = building>
+        				<option value = "500000">City</option>
+            			<option value = "10000">U-CM Extractor</option>
+                        <option value = "10000">U-EL Extractor</option>
+                        <option value = "10000">U-CS Extractor</option>
+                        <option value = "20000">CM Refiner</option>
+                        <option value = "20000">EL Refiner</option>
+                        <option value = "20000">CS Refiner</option>
+                        <option value = "100000">U-CM Storage</option>
+                        <option value = "100000">U-EL Storage</option>
+                        <option value = "100000">U-CS Storage</option>
+                        <option value = "100000">CM Storage</option>
+                        <option value = "100000">EL Storage</option>
+                        <option value = "100000">CS Storage</option>
+                        <option value = "200">Factory</option>
+                        <option value = "1000">Mega Factory</option>
+                        <option value = "" selected disabled hidden>select an building</option>
+					</select>
+    			</div>
+    
+    			<div class = labeledfield>	
+        			<label>Level</label>
+    				<input type = number id = level min = 1 max = 10 placeholder = "enter level"></input>
+    			</div>
+    
+    			<div class = labeledfield>
+					<label>Location</label>
+					<select id = planet>
+        				<option value = "1, 0.66, 0.69, 0.45, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Venus</option>
+            			<option value = "1, 0.48, 0.49, 0.91, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Earth</option>
+                        <option value = "1, 0.65, 0.50, 0.82, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Mars</option>
+                        <option value = "1, 0.47, 0.74, 0.70, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Deo Gloria</option>
+                        <option value = "1, 0.62, 0.76, 0.55, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Ganymede</option>
+                        <option value = "1, 0.45, 0.87, 0.48, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Titan</option>
+                        <option value = "1, 0.63, 0.63, 0.59, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Mercury</option>
+                        <option value = "1, 0.40, 0.94, 0.49, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Callisto</option>
+                        <option value = "1, 0.50, 0.89, 0.44, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Barcas</option>
+                        <option value = "1, 0.67, 0.53, 0.64, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Scipios</option>
+                        <option value = "1, 0.44, 0.44, 0.92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Io</option>
+                        <option value = "1, 0.92, 0.53, 0.45, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Luna</option>
+                        <option value = "1, 0.76, 0.40, 0.70, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Europa</option>
+                        <option value = "1, 0.71, 0.64, 0.46, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Triton</option>
+                        <option value = "1, 0.91, 0.41, 0.57, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Pluto</option>
+                        <option value = "1, 0.92, 0.40, 0.48, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Novai</option>
+                        <option value = "1, 0.63, 0.64, 0.53, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Titania</option>
+                        <option value = "1, 0.65, 0.50, 0.85, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Rhea</option>
+                        <option value = "1, 0.44, 0.72, 0.67, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Oberon</option>
+                        <option value = "1, 0.86, 0.42, 0.52, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Lapetus</option>
+                        <option value = "1, 0.72, 0.64, 0.51, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Charon</option>
+                        <option value = "1, 0.56, 0.61, 0.67, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Dione</option>
+                        <option value = "1, 0.67, 0.53, 0.66, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Tethys</option>
+                        <option value = "1, 0.62, 0.40, 0.79, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Enceladus</option>
+                        <option value = "1, 0.40, 0.64, 0.76, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Miranda</option>
+                        <option value = "1, 0.50, 0.60, 0.74, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1">Mimas</option>
+                        <option value = "" selected disabled hidden>select a place</option>
+					</select>
+    			</div>
+    
+    			<button id = remove class = remove onclick = this.parentElement.remove()>Remove</button>
+			</div>`
+        document.getElementById('container').insertAdjacentHTML('beforeend', inputs)
+    }
+    
+    function calculate() {        
+		const inputs = document.querySelectorAll('.inputs');
+		
+		document.getElementById('result').innerHTML = '';
+        document.getElementById('summary').innerHTML = '';
+		
+		if (inputs.length === 0) {
+			alert("Add a damn row first");
+			return;
+		}
+        
+        let units = 0;
+        let efficiency = 1;
+        let planets = [];
+		
+		inputs.forEach((row) => {
+			const number = row.querySelector('#number').value;
+			const level = row.querySelector('#level').value;
+			const buildingField = row.querySelector('#building');
+			const planetField = row.querySelector('#planet');
+			
+			if (!number || !level || !buildingField.value || !planetField.value) {
+				alert("I ain't a mind reader, fill in that fuckin field");
+				return;
+			}
+			
+			units += number * level
+			
+			buildingField.value == 200 && (efficiency += 0.0005 * number * level);
+            
+			const planetName = planetField.options[planetField.selectedIndex].text;
+			
+            if (!planets.includes(planetName)) {
+				planets.push(planetName);
+			}
+		});
+		
+		efficiency = Math.min(efficiency - (units - 500)/1000, 1)
+
+		// Go down the unique planet list checking the rows matching that planet
+		planets.forEach((planet) => {
+		    let result = "";
+		    
+			result += `${planet}`;
+			
+			// Find all unique building types mentioned on THIS planet
+			let buildings = {};
+			
+			inputs.forEach((row) => {
+				const planetField = row.querySelector('#planet');
+				const planetName = planetField.options[planetField.selectedIndex].text;
+				
+				if (planetName === planet) {
+					const buildingField = row.querySelector('#building');
+					const buildingName = buildingField.options[buildingField.selectedIndex].text;
+					
+                    buildings[buildingName] ??= 0;
+					
+                    modifier = parseFloat(planetField.value.split(",")[buildingField.selectedIndex]);
+                    
+                    const number = row.querySelector('#number').value;
+					const level = row.querySelector('#level').value;
+                    
+                    buildings[buildingName] += number * level * buildingField.value * modifier * efficiency;
+				}
+			});
+            
+            for (const [key, value] of Object.entries(buildings)) {
+    			result += `<br>${key} => ${value}`;
+			}
+            document.getElementById('result').insertAdjacentHTML('beforeend', `<div class = section>${result}</div>`);
+            
+            raw = document.getElementById('result').innerText.split('\n');
+            filtered = raw.filter(_ => _.includes(' => ')).sort();
+            mapped = filtered.flatMap(_ => _.split(' => '));
+            document.getElementById('debug').innerHTML = '';
+		});
+        document.getElementById('summary').innerHTML = `${units} units, ${100 * efficiency}% Efficiency`;
+	}
+</script>
+</body>
+</html>
